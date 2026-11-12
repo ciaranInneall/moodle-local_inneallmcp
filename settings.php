@@ -100,43 +100,6 @@ if ($hassiteconfig) {
         html_writer::tag('pre', s($cursor))
     ));
 
-    // Soft Pro upsell — free tools never gated.
-    $upgrade = \local_inneallmcp\local\config::upgrade_url();
-    $edition = \local_inneallmcp\local\config::edition();
-    $proteasers = html_writer::tag(
-        'ul',
-        html_writer::tag('li', get_string('proteaser_multisite', 'local_inneallmcp')) .
-        html_writer::tag('li', get_string('proteaser_write', 'local_inneallmcp')) .
-        html_writer::tag('li', get_string('proteaser_sla', 'local_inneallmcp')) .
-        html_writer::tag('li', get_string('proteaser_playbooks', 'local_inneallmcp'))
-    );
-    $settings->add(new admin_setting_heading(
-        'local_inneallmcp/pro',
-        get_string('proheading', 'local_inneallmcp'),
-        html_writer::div(
-            get_string('prointro', 'local_inneallmcp', $edition) . $proteasers .
-            html_writer::link($upgrade, get_string('requestpro', 'local_inneallmcp'), [
-                'class' => 'btn btn-primary',
-                'target' => '_blank',
-                'rel' => 'noopener',
-            ]),
-            'border rounded p-3 bg-light'
-        )
-    ));
-    $settings->add(new admin_setting_configpasswordunmask(
-        'local_inneallmcp/prolicensekey',
-        get_string('prolicensekey', 'local_inneallmcp'),
-        get_string('prolicensekey_desc', 'local_inneallmcp'),
-        ''
-    ));
-    $settings->add(new admin_setting_configtext(
-        'local_inneallmcp/proupgradeurl',
-        get_string('proupgradeurl', 'local_inneallmcp'),
-        get_string('proupgradeurl_desc', 'local_inneallmcp'),
-        \local_inneallmcp\local\config::DEFAULT_PRO_URL,
-        PARAM_URL
-    ));
-
     $ADMIN->add('localplugins', $settings);
 
     $ADMIN->add('localplugins', new admin_externalpage(

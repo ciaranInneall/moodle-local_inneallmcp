@@ -1,6 +1,6 @@
 # Inneall MCP Tools (`local_inneallmcp`)
 
-**Version 1.1.4** · Moodle **4.5–5.2+** · GPL v3+
+**Version 1.1.5** · Moodle **4.5–5.2+** · GPL v3+
 
 Issues: https://github.com/ciaranInneall/moodle-local_inneallmcp/issues
 
@@ -12,7 +12,7 @@ Unlike protocol-only MCP plugins that dump every Moodle web service onto an agen
 
 | Function | Purpose |
 |---|---|
-| `local_inneallmcp_healthcheck` | Site + setup checks + free/pro edition hint |
+| `local_inneallmcp_healthcheck` | Site + setup checks |
 | `local_inneallmcp_lookup_student` | Resolve by userid / username / email / idnumber |
 | `local_inneallmcp_get_student_enrolments` | Enrolled courses (+ optional completion) |
 | `local_inneallmcp_get_student_submissions` | Assignment submission rollup |
@@ -38,13 +38,10 @@ Unlike protocol-only MCP plugins that dump every Moodle web service onto an agen
 - Per-user rate limit (default 120/min)
 - Optional redaction of email / idnumber in responses
 
-## Campus Desk (optional)
+## Support
 
-Free tools always work without a license. Optional Pro key is a soft signal for agents.
-
-Campus Desk is Inneall’s hosted staff desk for Claude and Cursor: SSO seats, role packs, approval inbox, multi-site routing, and At-Risk Packet:
-
-https://inneall.ie/mcp-pro
+Maintainer support: support@inneall.com  
+Issue tracker: https://github.com/ciaranInneall/moodle-local_inneallmcp/issues
 
 ## REST example
 

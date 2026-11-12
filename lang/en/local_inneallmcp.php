@@ -54,10 +54,10 @@ $string['cachedef_ratelimit'] = 'Per-user MCP tool rate limit counters';
 $string['inneallmcp:use'] = 'Use Inneall MCP curated web service tools';
 
 $string['settingsheading'] = 'Inneall MCP Tools';
-$string['settingsintro'] = 'Curated AI-ready tools for the Moodle platform for MCP clients (Claude, Cursor, Copilot). Unlike a raw web-service passthrough, these tools return agent-friendly summaries: student lookup, enrolments, submissions, inactive students, overdue assignments, quiz and forum participation, and grading queues.<br><br><strong>Compatible with Moodle 4.5-5.2+</strong> (PHP 8.1+). Free forever on your site; optional Campus Desk for multi-site staff AI.';
+$string['settingsintro'] = 'Curated AI-ready tools for the Moodle platform for MCP clients (Claude, Cursor, Copilot). Unlike a raw web-service passthrough, these tools return agent-friendly summaries: student lookup, enrolments, submissions, inactive students, overdue assignments, quiz and forum participation, and grading queues.<br><br><strong>Compatible with Moodle 4.5-5.2+</strong> (PHP 8.1+).';
 $string['servicename'] = 'Inneall MCP Tools';
 $string['setupguide'] = 'Setup';
-$string['setupguide_desc'] = '1) Enable web services and the REST protocol.<br>2) Create a token for the built-in external service <strong>Inneall MCP Tools</strong> (shortname <code>inneallmcp</code>).<br>3) Assign a system role with <code>moodle/user:viewalldetails</code>, <code>moodle/course:view</code>, <code>mod/assign:view</code>, and <code>mod/assign:grade</code> to the token user.<br>4) Point your MCP / REST client at <code>/webservice/rest/server.php</code>.<br>5) For multi-site / SSO seats / write approvals, join Campus Desk.';
+$string['setupguide_desc'] = '1) Enable web services and the REST protocol.<br>2) Create a token for the built-in external service <strong>Inneall MCP Tools</strong> (shortname <code>inneallmcp</code>).<br>3) Assign a system role with <code>moodle/user:viewalldetails</code>, <code>moodle/course:view</code>, <code>mod/assign:view</code>, and <code>mod/assign:grade</code> to the token user.<br>4) Point your MCP / REST client at <code>/webservice/rest/server.php</code>.';
 $string['setupwizard'] = 'Setup wizard';
 $string['opensetuppage'] = 'Open full setup page';
 $string['setup_ready'] = 'Ready: service, token, REST, and functions look good.';
@@ -78,7 +78,7 @@ $string['check_rest_off'] = 'Enable REST under Site administration â†’ Server â†
 $string['restendpoint'] = 'REST endpoint';
 
 $string['safetyheading'] = 'Safety defaults';
-$string['safetyintro'] = 'Optional audit logging, rate limits, and PII redaction for AI clients. Free tools are never locked behind a license.';
+$string['safetyintro'] = 'Optional audit logging, rate limits, and PII redaction for AI clients.';
 $string['enableaudit'] = 'Audit tool calls';
 $string['enableaudit_desc'] = 'Log which token user called which curated function (no passwords/tokens stored).';
 $string['ratelimit'] = 'Rate limit (calls per minute)';
@@ -87,7 +87,7 @@ $string['redactpii'] = 'Redact email and idnumber in responses';
 $string['redactpii_desc'] = 'When enabled, student profiles return masked email/idnumber values.';
 
 $string['clientpacks'] = 'Client paste packs';
-$string['clientpacks_desc'] = 'Copy these templates into Claude Desktop / Cursor after replacing <code>YOUR_INNEALLMCP_TOKEN</code>. Prefer the hosted Inneall MCP connector for production multi-site setups.';
+$string['clientpacks_desc'] = 'Copy these templates into Claude Desktop / Cursor after replacing <code>YOUR_INNEALLMCP_TOKEN</code>.';
 $string['clientpack_curl_heading'] = 'REST healthcheck';
 $string['clientpack_claude_heading'] = 'Claude Desktop (template)';
 $string['clientpack_cursor_heading'] = 'Cursor (template)';
@@ -121,19 +121,7 @@ $string['clientpack_cursor'] = '{
   }
 }';
 
-$string['proheading'] = 'Campus Desk';
-$string['prointro'] = 'This site is on the <strong>{$a}</strong> edition. Free curated tools always keep working. Campus Desk adds a hosted staff desk for Claude and Cursor:';
-$string['proteaser_multisite'] = 'One remote MCP URL across many Moodle sites (SSO seats, no wstoken in client configs)';
-$string['proteaser_write'] = 'Guarded write actions with an approval inbox (email / Slack)';
-$string['proteaser_sla'] = 'Advisor and Tutor role packs, At-Risk Packet, and support SLA';
-$string['proteaser_playbooks'] = 'Registry / Ops packs and Slack alerts for grading queues (Multi-campus)';
-$string['requestpro'] = 'Join Campus Desk';
-$string['prolicensekey'] = 'Campus Desk license key (optional)';
-$string['prolicensekey_desc'] = 'Soft signal only. Free tools never require a key. When set, healthcheck reports edition=pro and agents can deep-link to Campus Desk.';
-$string['proupgradeurl'] = 'Campus Desk URL';
-$string['proupgradeurl_desc'] = 'Where "Join Campus Desk" and healthcheck upgradeurl point.';
-$string['hostedmcphint'] = 'Free on-site curated tools. For multi-site Campus Desk, SSO seats, and write approvals, open upgradeurl.';
-$string['installnotice'] = 'Inneall MCP Tools is installed. <a href="{$a->setupurl}">Open the setup wizard</a>. For Claude across multiple Moodles, <a href="{$a->prourl}" target="_blank" rel="noopener">join Campus Desk</a>.';
+$string['installnotice'] = 'Inneall MCP Tools is installed. <a href="{$a->setupurl}">Open the setup wizard</a> to finish enabling the web service and create a token.';
 
 $string['error_lookup_required'] = 'Provide exactly one of userid, username, email, or idnumber.';
 $string['error_user_not_found'] = 'No Moodle user found for the given lookup.';

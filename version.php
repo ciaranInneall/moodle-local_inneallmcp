@@ -25,8 +25,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_inneallmcp';
-$plugin->version   = 2026110201;
+$plugin->version   = 2026111210;
 $plugin->requires  = 2024100700; // Moodle 4.5+.
-$plugin->release   = '1.1.4';
+$plugin->release   = '1.1.5';
 $plugin->maturity  = MATURITY_STABLE;
 $plugin->supported = [405, 502]; // 4.5 - 5.2.

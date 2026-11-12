@@ -33,11 +33,7 @@ function xmldb_local_inneallmcp_install(): bool {
     set_config('enableaudit', 1, 'local_inneallmcp');
     set_config('ratelimit', 120, 'local_inneallmcp');
     set_config('redactpii', 1, 'local_inneallmcp');
-    set_config('proupgradeurl', \local_inneallmcp\local\config::DEFAULT_PRO_URL, 'local_inneallmcp');
-
-    $message = new \core\message\message();
-    // Prefer admin notification via \core\notification on next page; message API needs user.
-    // Store a one-shot admin notice flag instead.
+    // One-shot admin notice on next page load.
     set_config('showinstallnotice', 1, 'local_inneallmcp');
 
     return true;

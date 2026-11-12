@@ -73,9 +73,6 @@ class healthcheck extends external_api {
             'wsuserid' => (int) $USER->id,
             'plugin' => 'local_inneallmcp',
             'pluginrelease' => config::plugin_release(),
-            'edition' => config::edition(),
-            'upgradeurl' => config::upgrade_url(),
-            'hostedmcphint' => get_string('hostedmcphint', 'local_inneallmcp'),
             'setupok' => (bool) $status['ok'],
             'checks' => $checks,
         ];
@@ -96,9 +93,6 @@ class healthcheck extends external_api {
             'wsuserid' => new external_value(PARAM_INT, 'Token user id'),
             'plugin' => new external_value(PARAM_TEXT, 'Plugin frankenstyle'),
             'pluginrelease' => new external_value(PARAM_TEXT, 'Plugin release'),
-            'edition' => new external_value(PARAM_ALPHA, 'free or pro (soft signal)'),
-            'upgradeurl' => new external_value(PARAM_URL, 'Hosted MCP Pro request URL'),
-            'hostedmcphint' => new external_value(PARAM_TEXT, 'Hint for agents about Pro'),
             'setupok' => new external_value(PARAM_BOOL, 'Setup wizard all-green'),
             'checks' => new external_multiple_structure(
                 new external_single_structure([

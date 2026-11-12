@@ -39,7 +39,6 @@ class hook_callbacks {
         $url = new \moodle_url('/local/inneallmcp/setup.php');
         \core\notification::info(get_string('installnotice', 'local_inneallmcp', (object) [
             'setupurl' => $url->out(false),
-            'prourl' => config::upgrade_url(),
         ]));
         set_config('showinstallnotice', 0, 'local_inneallmcp');
     }

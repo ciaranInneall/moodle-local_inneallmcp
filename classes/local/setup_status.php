@@ -106,8 +106,6 @@ class setup_status {
             'checks' => $checks,
             'wwwroot' => $CFG->wwwroot,
             'restendpoint' => rtrim($CFG->wwwroot, '/') . '/webservice/rest/server.php',
-            'edition' => config::edition(),
-            'upgradeurl' => config::upgrade_url(),
         ];
     }
 

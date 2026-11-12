@@ -17,15 +17,13 @@
 namespace local_inneallmcp\local;
 
 /**
- * Plugin config helpers (free forever; Pro is hosted / soft upsell only).
+ * Plugin config helpers.
  *
  * @package   local_inneallmcp
  * @copyright 2026 Inneall <support@inneall.com>
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class config {
-    /** Default hosted Pro landing (request / signup). */
-    public const DEFAULT_PRO_URL = 'https://inneall.ie/mcp-pro';
 
     /**
      * Plugin release from version.php.
@@ -36,46 +34,6 @@ class config {
         $plugin = new \stdClass();
         include(__DIR__ . '/../../version.php');
         return isset($plugin->release) ? (string) $plugin->release : '1.1.0';
-    }
-
-    /**
-     * True when a Pro license key is stored (soft signal only; free tools always work).
-     *
-     * @return bool
-     */
-    public static function has_pro_key(): bool {
-        $key = (string) get_config('local_inneallmcp', 'prolicensekey');
-        return trim($key) !== '';
-    }
-
-    /**
-     * Edition label for healthcheck / agents.
-     *
-     * @return string free|pro
-     */
-    public static function edition(): string {
-        return self::has_pro_key() ? 'pro' : 'free';
-    }
-
-    /**
-     * Upgrade / request-Pro URL including site fingerprint query args.
-     *
-     * @return string
-     */
-    public static function upgrade_url(): string {
-        global $CFG;
-
-        $base = (string) get_config('local_inneallmcp', 'proupgradeurl');
-        if ($base === '') {
-            $base = self::DEFAULT_PRO_URL;
-        }
-        $sep = (strpos($base, '?') === false) ? '?' : '&';
-        return $base . $sep . http_build_query([
-            'site' => $CFG->wwwroot,
-            'plugin' => 'local_inneallmcp',
-            'release' => self::plugin_release(),
-            'edition' => self::edition(),
-        ], '', '&', PHP_QUERY_RFC3986);
     }
 
     /**

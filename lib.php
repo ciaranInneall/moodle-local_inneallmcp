@@ -35,10 +35,8 @@ function local_inneallmcp_before_http_headers(): void {
         return;
     }
     $url = new moodle_url('/local/inneallmcp/setup.php');
-    $pro = \local_inneallmcp\local\config::upgrade_url();
     \core\notification::info(get_string('installnotice', 'local_inneallmcp', (object) [
         'setupurl' => $url->out(false),
-        'prourl' => $pro,
     ]));
     set_config('showinstallnotice', 0, 'local_inneallmcp');
 }

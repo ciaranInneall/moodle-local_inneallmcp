@@ -58,9 +58,6 @@ function xmldb_local_inneallmcp_upgrade($oldversion): bool {
         if (get_config('local_inneallmcp', 'ratelimit') === false) {
             set_config('ratelimit', 120, 'local_inneallmcp');
         }
-        if (get_config('local_inneallmcp', 'proupgradeurl') === false) {
-            set_config('proupgradeurl', \local_inneallmcp\local\config::DEFAULT_PRO_URL, 'local_inneallmcp');
-        }
         set_config('showinstallnotice', 1, 'local_inneallmcp');
 
         upgrade_plugin_savepoint(true, 2026100710, 'local', 'inneallmcp');
@@ -70,6 +67,14 @@ function xmldb_local_inneallmcp_upgrade($oldversion): bool {
         // Marketplace review: default PII redaction on for AI client responses.
         set_config('redactpii', 1, 'local_inneallmcp');
         upgrade_plugin_savepoint(true, 2026102110, 'local', 'inneallmcp');
+    }
+
+    if ($oldversion < 2026111210) {
+        // MMR-410: remove Marketplace sales-redirection settings and healthcheck fields.
+        unset_config('proupgradeurl', 'local_inneallmcp');
+        unset_config('prolicensekey', 'local_inneallmcp');
+        set_config('showinstallnotice', 1, 'local_inneallmcp');
+        upgrade_plugin_savepoint(true, 2026111210, 'local', 'inneallmcp');
     }
 
     return true;

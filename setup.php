@@ -44,14 +44,6 @@ echo html_writer::div(get_string('setupguide_desc', 'local_inneallmcp'));
 echo html_writer::tag('h3', get_string('restendpoint', 'local_inneallmcp'));
 echo html_writer::tag('pre', s($status['restendpoint']));
 
-echo html_writer::tag('h3', get_string('proheading', 'local_inneallmcp'));
-echo html_writer::div(get_string('prointro', 'local_inneallmcp', $status['edition']));
-echo html_writer::link($status['upgradeurl'], get_string('requestpro', 'local_inneallmcp'), [
-    'class' => 'btn btn-primary',
-    'target' => '_blank',
-    'rel' => 'noopener',
-]);
-
 echo html_writer::div(
     html_writer::link(
         new moodle_url('/admin/settings.php', ['section' => 'local_inneallmcp']),
